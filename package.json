@@ -1,0 +1,77 @@
+
+{
+  "name": "demo-service-operations",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter demo-nextgen-service-dashboard dev",
+    "start": "pnpm --filter demo-nextgen-service-dashboard start",
+
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+
+    "format:app": "prettier --write \"packages/demo-nextgen-service-dashboard/**/*.{ts,tsx,js,jsx,json,css,md}\"",
+    "format:common": "prettier --write \"packages/demo-common-utils/**/*.{ts,tsx,js,jsx,json,md}\"",
+    "format:identity": "prettier --write \"packages/demo-auth-core/**/*.{ts,tsx,js,jsx,json,md}\"",
+    "format:ui": "prettier --write \"packages/demo-ui-components/**/*.{ts,tsx,js,jsx,json,css,md}\"",
+
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+
+    "build": "pnpm --filter demo-nextgen-service-dashboard build",
+    "build:app": "pnpm --filter demo-nextgen-service-dashboard build",
+
+    "typecheck": "pnpm --filter demo-nextgen-service-dashboard typecheck",
+
+    "clean": "rimraf node_modules packages/*/node_modules packages/*/.next packages/*/dist",
+
+    "lock": "pnpm install --lockfile-only",
+    "postinstall": "patch-package",
+    "prepare": "husky",
+    "release": "node scripts/release.js"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,css,scss,yml,yaml}": [
+      "prettier --write"
+    ]
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.8.1",
+    "@commitlint/config-conventional": "^19.8.1",
+    "@typescript-eslint/eslint-plugin": "^8.41.0",
+    "@typescript-eslint/parser": "^8.41.0",
+    "eslint": "^9.0.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-prettier": "^5.0.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.2.0",
+    "patch-package": "^8.0.0",
+    "prettier": "^3.5.3",
+    "rimraf": "^6.0.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=24.13.0"
+  },
+  "packageManager": "pnpm@10.0.0",
+  "dependencies": {
+    "@lumigo/opentelemetry": "^1.53.1"
+  },
+  "pnpm": {
+    "overrides": {
+      "next": "^16.1.6",
+      "react": "^19.2.4",
+      "react-dom": "^19.2.4",
+      "@types/react": "^19",
+      "@types/react-dom": "^19",
+      "@prisma/client": "^7.4.0",
+      "prisma": "^7.4.0",
+      "@lumigo/opentelemetry": "^1.53.1",
+      "@opentelemetry/instrumentation-http": "^0.209.0"
+    }
+  }
+}
