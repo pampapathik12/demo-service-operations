@@ -1,0 +1,95 @@
+:root {
+  --ui-radius: 0.5rem;
+  --ui-sidebar-width: 16rem;
+  --ui-header-height: 4rem;
+  --ui-content-max-width: 1440px;
+
+  --ui-sidebar-background: hsl(var(--card));
+  --ui-sidebar-foreground: hsl(var(--card-foreground));
+  --ui-header-background: hsl(var(--background));
+  --ui-content-background: hsl(var(--background));
+
+  --ui-success: 142 71% 45%;
+  --ui-warning: 38 92% 50%;
+  --ui-info: 199 89% 48%;
+  --ui-chart-primary: 221 83% 53%;
+  --ui-chart-secondary: 262 83% 58%;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --ui-success: 142 70% 45%;
+  --ui-warning: 38 92% 55%;
+  --ui-info: 199 89% 55%;
+}
+
+.ui-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--muted-foreground) / 0.35) transparent;
+}
+
+.ui-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.ui-scrollbar::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: hsl(var(--muted-foreground) / 0.35);
+}
+
+.ui-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ui-focus-ring {
+  outline: none;
+}
+
+.ui-focus-ring:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+.ui-transition {
+  transition-property: color, background-color, border-color, opacity, box-shadow, transform;
+  transition-duration: 150ms;
+  transition-timing-function: ease-in-out;
+}
+
+.ui-card-hover {
+  transition: box-shadow 150ms ease-in-out, transform 150ms ease-in-out;
+}
+
+.ui-card-hover:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.06);
+}
+
+.ui-status-success {
+  color: hsl(var(--ui-success));
+}
+
+.ui-status-warning {
+  color: hsl(var(--ui-warning));
+}
+
+.ui-status-info {
+  color: hsl(var(--ui-info));
+}
+
+.ui-status-danger {
+  color: hsl(var(--destructive));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-transition,
+  .ui-card-hover {
+    transition: none;
+  }
+
+  .ui-card-hover:hover {
+    transform: none;
+  }
+}
